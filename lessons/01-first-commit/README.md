@@ -14,7 +14,8 @@ it and pushes it to GitHub. You watch, approve and then explain what happened.
 ## Before you start
 
 Finish the [setup steps](../../README.md#setup-do-this-once-by-hand). You need
-your own copy of this repo on your computer and an AI agent open in that folder.
+access to this repo, a copy of it on your computer, and an AI agent open in
+that folder.
 
 ## Start
 
@@ -42,18 +43,21 @@ copying a friend's commit message won't work.
 ## How you know you passed
 
 After you push, GitHub runs an automatic check called **Check lesson 1**. Open
-your repo on GitHub and click the **Actions** tab.
+the repo on GitHub, click the **Actions** tab and find the run with your branch
+name. (Other learners' runs are there too.)
 
 - A green tick means your branch name, file and puzzle answer are all correct.
 - A red cross means something is off. Click the run to read the error, then ask
   your agent to help you fix it. Fixing a failed check is part of the lesson.
 
-Then open a **pull request** from your branch into `main` in your own repo. In
-the description, explain in your own words what the agent did and why each
-step was needed. That explanation is the part that shows you understood.
+Then open a **pull request** from your branch into `main`. In the description,
+explain in your own words what the agent did and why each step was needed.
+That explanation is the part that shows you understood. A mentor reviews your
+pull request and merges it. Don't merge it yourself.
 
 ## Questions to ask your agent
 
 - What's the difference between my computer's copy and the one on GitHub?
 - Why did we make a branch instead of working on `main`?
+- How can many people push to the same repo without breaking each other's work?
 - What would happen if I committed but didn't push?

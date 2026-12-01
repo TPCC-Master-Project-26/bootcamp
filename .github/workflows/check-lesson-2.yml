@@ -1,0 +1,69 @@
+name: Check lesson 2
+
+on:
+  push:
+    branches: ['lesson-2/**']
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check the conflict was resolved
+        shell: bash
+        env:
+          ACTOR: ${{ github.actor }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          user="${ACTOR,,}"
+          practice="practice/$user"
+          file="lessons/02-merge-conflicts/team-motto.md"
+          theirs="ship small, ship often"
+
+          fail() {
+            echo "::error::$1"
+            echo "Ask your agent to read the message above and help you with the next step."
+            exit 1
+          }
+
+          case "${BRANCH,,}" in
+            "lesson-2/$user" | "lesson-2/$user"-*) ;;
+            *) fail "Branch should be lesson-2/$user, but it is $BRANCH." ;;
+          esac
+
+          if ! git ls-remote --exit-code --heads origin "$practice" > /dev/null; then
+            fail "There is no $practice branch yet. Run the 'Set up lesson 2' workflow from the Actions tab first."
+          fi
+          git fetch -q origin "$practice"
+
+          if ! git merge-base --is-ancestor FETCH_HEAD HEAD; then
+            fail "Not finished yet: your branch doesn't include your teammate's change from $practice. Open a pull request into $practice and resolve the conflict. (This is expected right after your first push.)"
+          fi
+
+          if grep -nE '^(<<<<<<<|=======|>>>>>>>)' "$file"; then
+            fail "$file still has conflict markers (the lines shown above). Delete them and keep one motto line."
+          fi
+
+          count="$(grep -c '^Team motto:' "$file" || true)"
+          if [ "$count" != "1" ]; then
+            fail "$file should have exactly one line starting with 'Team motto:', but it has $count."
+          fi
+
+          line="$(grep '^Team motto:' "$file")"
+          motto="$(sed 's/^Team motto:[[:space:]]*//' <<< "$line")"
+          motto_lc="${motto,,}"
+
+          if [[ "$motto_lc" != *"$theirs"* ]]; then
+            fail "The motto line lost your teammate's idea. Keep 'Ship small, ship often' in it and add yours."
+          fi
+
+          rest="${motto_lc//$theirs/}"
+          if [ -z "$(tr -cd '[:alnum:]' <<< "$rest")" ]; then
+            fail "The motto line only has your teammate's idea. Combine it with your own idea in the same line."
+          fi
+
+          echo "All checks passed. Conflict resolved: $line"
+          echo "Well done, $ACTOR! Now merge your pull request into $practice."

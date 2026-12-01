@@ -6,19 +6,21 @@ plain sentence before you run it, and show the result after.
 ## Steps
 
 1. **Get to know the learner.** Ask for their name and their GitHub username.
-   Confirm the username by running `git remote get-url origin` and checking it
-   matches the owner of their copy. If it doesn't match, ask them which is
-   correct. If `origin` points to `TPCC-Master-Project-26/bootcamp`, stop: the
-   learner should be working in their own copy (see setup step 4 in the root
+   Read the username back to them letter by letter and ask them to check it
+   against the top-right menu on github.com, because the check at the end
+   compares it with their GitHub account. Then run `git remote get-url origin`
+   and confirm it points to `TPCC-Master-Project-26/bootcamp`. If it doesn't,
+   stop and help them clone the shared repo (setup step 4 in the root
    `README.md`).
 
 2. **Check git is set up.** Run `git config user.name` and
    `git config user.email`. If either is empty, explain why git needs them and
    set them with the learner's answers (local to this repo is fine).
 
-3. **Create a branch.** Make sure you are on an up-to-date `main`, then create
-   and switch to `lesson-1/<username>` (username in lowercase). Explain what a
-   branch is.
+3. **Create a branch.** Switch to `main` and run `git pull` to get the latest
+   version, then create and switch to `lesson-1/<username>` (username in
+   lowercase). Explain what a branch is, and that other learners have their
+   own branches in this same repo.
 
 4. **Add a file.** Create `students/<username>.md` (username in lowercase) with:
    - a heading with the learner's name
@@ -49,15 +51,18 @@ plain sentence before you run it, and show the result after.
    token into the chat.
 
 8. **Show it on GitHub.** Give the learner the link to their branch and to the
-   Actions tab of their repo. Explain that a check called "Check lesson 1" runs
+   Actions tab (`https://github.com/TPCC-Master-Project-26/bootcamp/actions`).
+   Show them how to find their own run, since other learners' runs are listed
+   there too: it is the one with their branch name. Explain that a check called "Check lesson 1" runs
    on every push to this branch, and help them read the result. If it fails,
    help them fix it with a new commit (never force-push).
 
 9. **Check understanding.** Ask the learner to explain, in their own words,
    what a branch, a commit and a push are, and what you did in this lesson.
    Don't write this for them. Gently correct anything that's wrong. Then
-   suggest they open a pull request into `main` in their own repo and put
-   their explanation in the description.
+   ask them to open a pull request from their branch into `main` on GitHub
+   themselves, with their explanation in the description. A mentor reviews
+   and merges it. They should not merge it themselves.
 
 ## Puzzle (solve before committing)
 
