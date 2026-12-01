@@ -58,8 +58,7 @@ commands works.
 - [OpenAI Codex app](https://openai.com/codex)
 - [Cursor](https://cursor.com) (use Agent mode)
 - [GitHub Copilot](https://github.com/features/copilot) in VS Code (use Agent mode)
-- [Gemini CLI](https://github.com/google-gemini/gemini-cli) (this repo's
-  `.gemini/settings.json` tells it to read `AGENTS.md`)
+- [Antigravity App](https://antigravity.google/download/)
 
 Sign in to the tool and make sure it can run commands in your terminal.
 
