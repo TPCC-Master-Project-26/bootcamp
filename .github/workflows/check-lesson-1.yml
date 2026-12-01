@@ -1,0 +1,50 @@
+name: Check lesson 1
+
+on:
+  push:
+    branches: ['lesson-1/**']
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check branch, file and puzzle answer
+        shell: bash
+        env:
+          ACTOR: ${{ github.actor }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          user="${ACTOR,,}"
+          ok=true
+
+          if [ "${BRANCH,,}" != "lesson-1/$user" ]; then
+            echo "::error::Branch should be lesson-1/$user, but it is $BRANCH."
+            ok=false
+          fi
+
+          if [ ! -s "students/$user.md" ]; then
+            echo "::error::Missing or empty file students/$user.md."
+            ok=false
+          fi
+
+          msg="$(git log -1 --pretty=%B)"
+
+          if ! grep -q '^Assisted-by: .\+' <<< "$msg"; then
+            echo "::error::The latest commit message has no 'Assisted-by: <tool>' line."
+            ok=false
+          fi
+
+          want="$(printf '%s' "lesson-1:$user" | sha256sum | cut -c1-8)"
+          if ! grep -qx "Puzzle-Answer: $want" <<< "$msg"; then
+            echo "::error::The latest commit message has no correct 'Puzzle-Answer:' line for $user."
+            ok=false
+          fi
+
+          if [ "$ok" = true ]; then
+            echo "All checks passed. Well done, $ACTOR!"
+          else
+            echo "Ask your agent to read the errors above and help you fix them with a new commit."
+            exit 1
+          fi
