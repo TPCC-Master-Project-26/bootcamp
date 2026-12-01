@@ -47,9 +47,11 @@ Pick **one** of these. Any agent that reads `AGENTS.md` and can run terminal
 commands works.
 
 - [Claude Code](https://claude.com/claude-code)
-- [OpenAI Codex CLI](https://github.com/openai/codex)
+- [OpenAI Codex app](https://openai.com/codex)
 - [Cursor](https://cursor.com) (use Agent mode)
 - [GitHub Copilot](https://github.com/features/copilot) in VS Code (use Agent mode)
+- [Gemini CLI](https://github.com/google-gemini/gemini-cli) (this repo's
+  `.gemini/settings.json` tells it to read `AGENTS.md`)
 
 Sign in to the tool and make sure it can run commands in your terminal.
 
