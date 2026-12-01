@@ -20,8 +20,13 @@ understand what happened.
 | Lesson | What you learn |
 | ------ | -------------- |
 | [01 First commit](lessons/01-first-commit/) | Branches, commits, pushing to GitHub, working with an AI agent |
+| [02 Merge conflicts](lessons/02-merge-conflicts/) | Pull requests, choosing a base branch, resolving a merge conflict |
 
 More lessons are coming.
+
+Everyone works in this **one shared repo**, the same way the masters project
+team will. Each learner works on branches named after their own GitHub
+username, so you won't get in each other's way.
 
 ## Setup (do this once, by hand)
 
@@ -58,20 +63,24 @@ commands works.
 
 Sign in to the tool and make sure it can run commands in your terminal.
 
-### 4. Make your own copy of this repo
+### 4. Get access to this repo
 
-1. At the top of this repo's GitHub page, click **Use this template** and then
-   **Create a new repository**.
-2. Choose your own account as the owner and give it a name, such as
-   `tpcc-bootcamp`.
-3. Copy your new repo to your computer. Your agent can do this for you: open
-   it in an empty folder and ask it to "clone https://github.com/YOUR-USERNAME/tpcc-bootcamp".
+1. Send your GitHub username to the bootcamp organiser. They will add you to
+   this repo.
+2. GitHub emails you an invitation. Accept it (or open
+   <https://github.com/TPCC-Master-Project-26/bootcamp/invitations> while
+   signed in).
+3. Copy the repo to your computer. Your agent can do this for you: open your
+   AI tool in an empty folder and ask it to
+   "clone https://github.com/TPCC-Master-Project-26/bootcamp".
 
-You will push your work to **your copy**, not to this repo.
+The first time you push, git may ask you to sign in to GitHub. Do that
+yourself in the browser window that opens. Never paste a password or token
+into the AI chat.
 
 ### 5. Start lesson 1
 
-Open your copy's folder in your AI tool and type:
+Open the `bootcamp` folder in your AI tool and type:
 
 > start lesson 1
 
@@ -80,6 +89,9 @@ Open your copy's folder in your AI tool and type:
 - **Read before you approve.** The agent will ask before it pushes. Check what
   it is about to send.
 - **Ask "why?" often.** The agent is told to explain itself. Make it.
+- **Stay in your own lane.** Only push to branches with your own username in
+  them, and never push to `main`. Changes reach `main` through a reviewed pull
+  request.
 - **Never share secrets.** Don't paste passwords or tokens into the chat, and
   never let them get committed.
 - **You must understand your work.** AI does the typing, but at the end of each

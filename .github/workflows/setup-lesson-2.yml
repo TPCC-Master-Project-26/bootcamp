@@ -1,0 +1,56 @@
+name: Set up lesson 2
+
+# A learner runs this by hand from the Actions tab. It creates the branch
+# practice/<username> from main, with a "teammate" change to the motto line
+# that will conflict with the learner's own change.
+
+on:
+  workflow_dispatch:
+    inputs:
+      reset:
+        description: 'Start over: replace practice/<your username> if it already exists'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Create practice branch with a teammate's change
+        shell: bash
+        env:
+          ACTOR: ${{ github.actor }}
+          RESET: ${{ inputs.reset }}
+        run: |
+          user="${ACTOR,,}"
+          branch="practice/$user"
+          file="lessons/02-merge-conflicts/team-motto.md"
+
+          if git ls-remote --exit-code --heads origin "$branch" > /dev/null; then
+            if [ "$RESET" != "true" ]; then
+              echo "::notice::$branch already exists, so nothing was changed. To start lesson 2 over, run this workflow again and tick 'Start over'."
+              exit 0
+            fi
+            echo "Replacing the existing $branch because 'Start over' was ticked."
+          fi
+
+          if ! grep -qx 'Team motto: TBD' "$file"; then
+            echo "::error::$file on main no longer has the line 'Team motto: TBD'. Ask a mentor to restore it."
+            exit 1
+          fi
+
+          git switch -c "$branch"
+          sed -i 's/^Team motto: TBD$/Team motto: Ship small, ship often/' "$file"
+          git -c user.name="Bootcamp teammate" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -am "Set the team motto"
+          git push --force origin "HEAD:refs/heads/$branch"
+
+          echo "::notice::Created $branch for $ACTOR. Go back to your agent and continue lesson 2."

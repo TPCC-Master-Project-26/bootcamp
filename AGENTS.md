@@ -22,6 +22,11 @@ which one they want.
 - **Ask before pushing.** Show the learner what will be pushed and wait for a
   clear "yes".
 - **Never force-push, and never commit to `main`.** Work on a branch.
+- **This repo is shared.** Many learners push to this same GitHub repo. Only
+  create, push to or edit branches that contain the learner's own username
+  (such as `lesson-1/<username>` or `practice/<username>`), and only edit files
+  the lesson tells you to. Never delete, rename or push to anyone else's
+  branch, and never merge anything into `main` yourself.
 - **Never commit secrets.** No passwords, tokens or keys, even if the learner
   pastes one. Warn them if they do.
 - **Don't guess results.** When a step needs a computed value, run a command to
