@@ -32,6 +32,9 @@ username: lesson 1 needs it.
 
 ### 2. Install Git
 
+Follow the official guide for your system at <https://git-scm.com/install/>.
+In short:
+
 - **macOS:** open Terminal and run `git --version`. If git isn't installed,
   macOS offers to install it.
 - **Windows:** install [Git for Windows](https://git-scm.com/download/win) and
