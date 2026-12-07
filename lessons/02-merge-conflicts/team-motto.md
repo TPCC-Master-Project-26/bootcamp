@@ -3,4 +3,4 @@
 Lesson 2 uses this file to practise merge conflicts. Please don't edit it on
 `main`.
 
-Team motto: TBD
+Team motto: Let's go, TPCC
