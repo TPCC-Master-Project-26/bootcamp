@@ -4,5 +4,5 @@ Lesson 2 uses this file to practise merge conflicts. Please don't edit it on
 `main`.
 
 
-Team motto: Ship small, ship often
+Team motto: Learn by doing, ship small, ship often
 
